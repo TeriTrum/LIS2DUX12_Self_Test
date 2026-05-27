@@ -1,0 +1,37 @@
+/* 1. Định nghĩa các chân vật lý cho I2C */
+&pinctrl {
+    i2c_custom_default: i2c_custom_default {
+        group1 {
+            /* Port 1 Pin 11 (SDA) và Port 1 Pin 12 (SCL) */
+            psels = <NRF_PSEL(TWIM_SDA, 1, 4)>,
+                    <NRF_PSEL(TWIM_SCL, 1, 3)>;
+            bias-pull-up;
+        };
+    };
+};
+
+/* 2. Gán các chân vật lý đó vào một bộ I2C */
+&i2c22 {
+    compatible = "nordic,nrf-twim";
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+    /* Gắn cấu hình chân vừa tạo ở trên vào bộ I2C này */
+    pinctrl-0 = <&i2c_custom_default>;
+    pinctrl-names = "default";
+
+    /* Khai báo cảm biến LIS2DUX12 */
+    lis2dux12: lis2dux12@18 {
+        compatible = "i2c-device";
+        reg = <0x18>; 
+    };
+};
+&uart20 {
+    status = "okay";
+    stop-bits = "1";
+    parity = "none";
+    data-bits = <8>;
+    current-speed = <115200>;
+};
+&gpio3 {
+    status = "okay";
+};
